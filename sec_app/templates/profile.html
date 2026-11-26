@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>Личный кабинет: {{ user.username }}</h2>
+    <a href="{% url 'request' %}"><button>Создать заявку</button></a>
+    
+    <ul>
+        {% for req in requests %}
+            <li>
+                <b>{{ req.service.name }}</b> (Статус: {{ req.get_status_display }})<br>
+                <small>{{ req.created_at }} | {{ req.comment }}</small>
+            </li>
+        {% empty %}
+            <p>Заявок нет.</p>
+        {% endfor %}
+    </ul>
+{% endblock %}

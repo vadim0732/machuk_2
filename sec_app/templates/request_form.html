@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Создание заявки на курс</h2>
+    
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Отправить заявку</button>
+    </form>
+    
+    <br>
+    <a href="{% url 'profile' %}">Вернуться в личный кабинет</a>
+{% endblock %}

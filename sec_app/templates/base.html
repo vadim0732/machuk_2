@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Сервисный центр</title>
+</head>
+<body>
+    <header style="margin-bottom: 20px; padding: 10px; background: #eee;">
+        <a href="{% url 'main' %}">Главная</a> | 
+        <a href="{% url 'services' %}">Курсы/Услуги</a> | 
+        <a href="{% url 'profile' %}">Личный кабинет</a>
+        
+        <div style="float: right;">
+            {% if user.is_authenticated %}
+                Привет, <b>{{ user.username }}</b>! 
+                <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit">Выйти</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Войти</a> | 
+                <a href="{% url 'register' %}">Регистрация</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
